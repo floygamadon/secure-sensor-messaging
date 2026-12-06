@@ -1,0 +1,8 @@
+protocol,loss_percent,messages_sent,messages_received,messages_lost,pdr_percent,average_latency_ms,minimum_latency_ms,maximum_latency_ms,median_latency_ms,p95_latency_ms,std_latency_ms,retransmissions,total_transmissions,verified_or_application_acks,duplicate_rows,duration_seconds,throughput_messages_per_second
+TCP,0,100,100,0,100.000,1.833,0.326,6.712,1.836,4.203,1.095,,,100.000,0,50.090,1.996
+UDP Best-Effort,0,100,100,0,100.000,7.605,2.156,13.864,8.146,10.270,2.123,0.000,100.000,,0,50.189,1.992
+UDP Best-Effort,10,100,89,11,89.000,7.528,2.196,17.948,8.036,9.757,2.368,0.000,100.000,,0,50.281,1.770
+UDP Best-Effort,30,100,71,29,71.000,7.791,3.159,13.794,8.388,10.803,2.165,0.000,100.000,,0,50.242,1.413
+UDP Reliable,0,100,100,0,100.000,7.644,2.503,16.700,7.954,10.968,2.352,0.000,100.000,100.000,0,50.946,1.963
+UDP Reliable,10,100,100,0,100.000,98.307,3.597,1017.519,8.207,1012.651,289.284,9.000,109.000,100.000,0,60.018,1.666
+UDP Reliable,30,100,100,0,100.000,540.008,2.919,3034.347,8.710,2072.662,885.913,53.000,153.000,100.000,0,104.152,0.960

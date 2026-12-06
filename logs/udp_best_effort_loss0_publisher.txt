@@ -1,0 +1,117 @@
+Secure UDP Publisher started
+Encryption: AES-256-GCM
+Delivery mode: best_effort
+Message count: 100
+Message interval: 0.5 seconds
+Sent encrypted sequence 1
+Sent encrypted sequence 2
+Sent encrypted sequence 3
+Sent encrypted sequence 4
+Sent encrypted sequence 5
+Sent encrypted sequence 6
+Sent encrypted sequence 7
+Sent encrypted sequence 8
+Sent encrypted sequence 9
+Sent encrypted sequence 10
+Sent encrypted sequence 11
+Sent encrypted sequence 12
+Sent encrypted sequence 13
+Sent encrypted sequence 14
+Sent encrypted sequence 15
+Sent encrypted sequence 16
+Sent encrypted sequence 17
+Sent encrypted sequence 18
+Sent encrypted sequence 19
+Sent encrypted sequence 20
+Sent encrypted sequence 21
+Sent encrypted sequence 22
+Sent encrypted sequence 23
+Sent encrypted sequence 24
+Sent encrypted sequence 25
+Sent encrypted sequence 26
+Sent encrypted sequence 27
+Sent encrypted sequence 28
+Sent encrypted sequence 29
+Sent encrypted sequence 30
+Sent encrypted sequence 31
+Sent encrypted sequence 32
+Sent encrypted sequence 33
+Sent encrypted sequence 34
+Sent encrypted sequence 35
+Sent encrypted sequence 36
+Sent encrypted sequence 37
+Sent encrypted sequence 38
+Sent encrypted sequence 39
+Sent encrypted sequence 40
+Sent encrypted sequence 41
+Sent encrypted sequence 42
+Sent encrypted sequence 43
+Sent encrypted sequence 44
+Sent encrypted sequence 45
+Sent encrypted sequence 46
+Sent encrypted sequence 47
+Sent encrypted sequence 48
+Sent encrypted sequence 49
+Sent encrypted sequence 50
+Sent encrypted sequence 51
+Sent encrypted sequence 52
+Sent encrypted sequence 53
+Sent encrypted sequence 54
+Sent encrypted sequence 55
+Sent encrypted sequence 56
+Sent encrypted sequence 57
+Sent encrypted sequence 58
+Sent encrypted sequence 59
+Sent encrypted sequence 60
+Sent encrypted sequence 61
+Sent encrypted sequence 62
+Sent encrypted sequence 63
+Sent encrypted sequence 64
+Sent encrypted sequence 65
+Sent encrypted sequence 66
+Sent encrypted sequence 67
+Sent encrypted sequence 68
+Sent encrypted sequence 69
+Sent encrypted sequence 70
+Sent encrypted sequence 71
+Sent encrypted sequence 72
+Sent encrypted sequence 73
+Sent encrypted sequence 74
+Sent encrypted sequence 75
+Sent encrypted sequence 76
+Sent encrypted sequence 77
+Sent encrypted sequence 78
+Sent encrypted sequence 79
+Sent encrypted sequence 80
+Sent encrypted sequence 81
+Sent encrypted sequence 82
+Sent encrypted sequence 83
+Sent encrypted sequence 84
+Sent encrypted sequence 85
+Sent encrypted sequence 86
+Sent encrypted sequence 87
+Sent encrypted sequence 88
+Sent encrypted sequence 89
+Sent encrypted sequence 90
+Sent encrypted sequence 91
+Sent encrypted sequence 92
+Sent encrypted sequence 93
+Sent encrypted sequence 94
+Sent encrypted sequence 95
+Sent encrypted sequence 96
+Sent encrypted sequence 97
+Sent encrypted sequence 98
+Sent encrypted sequence 99
+Sent encrypted sequence 100
+
+Experiment completed.
+
+--- Publisher Performance Summary ---
+Delivery mode: best_effort
+Requested messages: 100
+Original messages sent: 100
+Total retries: 0
+Total transmissions: 100
+Verified ACKs: N/A
+Failed messages: Unknown (best-effort)
+Experiment duration: 50.189 seconds
