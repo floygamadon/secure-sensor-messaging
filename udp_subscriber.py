@@ -1,6 +1,7 @@
 import socket
 import time
 import sys
+from metrics import MetricsLogger
 
 from cryptography.exceptions import InvalidTag
 from security import encrypt_message, decrypt_message
@@ -12,6 +13,8 @@ TOPIC = sys.argv[1] if len(sys.argv) > 1 else "temperature"
 
 
 def main():
+
+    logger = MetricsLogger("udp_results.csv")
 
     client = socket.socket(
         socket.AF_INET,
@@ -135,6 +138,8 @@ def main():
                 time.time() - timestamp
             ) * 1000
 
+            logger.log_message(message, delay)
+
             print("----------------------------")
             print(f"Sensor: {sensor_id}")
             print(f"Topic: {message['topic']}")
@@ -151,6 +156,7 @@ def main():
 
     except KeyboardInterrupt:
         print("\nSecure UDP Subscriber stopped.")
+        logger.print_summary()
 
     finally:
 
