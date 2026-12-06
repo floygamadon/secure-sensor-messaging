@@ -33,6 +33,7 @@ class MetricsLogger:
 
         message_id = (
             message["sensor_id"],
+            message.get("session_id", ""),
             message["topic"],
             message["sequence"]
         )

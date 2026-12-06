@@ -1,20 +1,35 @@
 import socket
 import time
-import sys
-from metrics import MetricsLogger
+import argparse
 
+from metrics import MetricsLogger
 from cryptography.exceptions import InvalidTag
 from security import encrypt_message, decrypt_message
 
 HOST = "127.0.0.1"
 PORT = 5002
 
-TOPIC = sys.argv[1] if len(sys.argv) > 1 else "temperature"
+parser = argparse.ArgumentParser()
+
+parser.add_argument(
+    "topic",
+    nargs="?",
+    default="temperature"
+)
+
+parser.add_argument(
+    "--output",
+    default="udp_results.csv"
+)
+
+args = parser.parse_args()
+
+TOPIC = args.topic
 
 
 def main():
 
-    logger = MetricsLogger("udp_results.csv")
+    logger = MetricsLogger(args.output)
 
     client = socket.socket(
         socket.AF_INET,
@@ -27,6 +42,9 @@ def main():
 
     received = {}
     highest_sequence = {}
+
+    duplicate_messages = 0
+    out_of_order_messages = 0
 
     try:
 
@@ -43,6 +61,7 @@ def main():
         print("Secure UDP Subscriber started")
         print("Encryption: AES-256-GCM")
         print(f"Subscribing to: {TOPIC}")
+        print(f"Output file: results/{args.output}")
 
         response, addr = client.recvfrom(4096)
 
@@ -73,9 +92,11 @@ def main():
                 continue
 
             try:
+
                 message = decrypt_message(data)
 
             except (InvalidTag, ValueError, UnicodeError):
+
                 print("SECURITY: Invalid message rejected")
                 continue
 
@@ -89,6 +110,7 @@ def main():
                 continue
 
             try:
+
                 sensor_id = message["sensor_id"]
                 session_id = message["session_id"]
                 sequence = message["sequence"]
@@ -111,6 +133,9 @@ def main():
             seen = received.setdefault(key, set())
 
             if sequence in seen:
+
+                duplicate_messages += 1
+
                 print(f"DUPLICATE: Sequence {sequence}")
                 continue
 
@@ -119,13 +144,19 @@ def main():
                 previous = highest_sequence[key]
 
                 if sequence > previous + 1:
+
                     print(
                         f"GAP DETECTED: "
                         f"{previous + 1} to {sequence - 1}"
                     )
 
                 elif sequence < previous:
-                    print(f"OUT OF ORDER: Sequence {sequence}")
+
+                    out_of_order_messages += 1
+
+                    print(
+                        f"OUT OF ORDER: Sequence {sequence}"
+                    )
 
             seen.add(sequence)
 
@@ -149,16 +180,23 @@ def main():
             print("Security: VERIFIED")
 
     except socket.timeout:
+
         print("Server did not respond.")
 
     except (InvalidTag, ValueError, UnicodeError):
+
         print("SECURITY: Invalid subscription response")
 
     except KeyboardInterrupt:
+
         print("\nSecure UDP Subscriber stopped.")
-        logger.print_summary()
 
     finally:
+
+        logger.print_summary()
+
+        print(f"Duplicate messages: {duplicate_messages}")
+        print(f"Out-of-order messages: {out_of_order_messages}")
 
         disconnect = {
             "type": "DISCONNECT",
@@ -166,12 +204,14 @@ def main():
         }
 
         try:
+
             client.sendto(
                 encrypt_message(disconnect),
                 server_address
             )
 
         finally:
+
             client.close()
 
 
