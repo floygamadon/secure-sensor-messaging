@@ -438,3 +438,132 @@ of the sensor application.
 
 The use of AI assistance during project development
 is documented in AI_USE.md.
+
+---
+
+## Automated Setup, Testing, and Experiment Reproduction
+
+### Tested Environment
+
+- Operating system: macOS 27.0.1
+- Architecture: ARM64 (Apple Silicon)
+- Python: 3.9.6
+- Cryptography: 51.0.1
+- Pandas: 2.3.3
+- NumPy: 2.0.2
+- Matplotlib: 3.9.4
+
+All Python dependency versions are specified in `requirements.txt`.
+
+### Quick Start
+
+Clone the repository:
+
+```bash
+git clone https://github.com/floygamadon/secure-sensor-messaging.git
+cd secure-sensor-messaging
+```
+
+Install dependencies and initialize the project:
+
+```bash
+bash scripts/setup.sh
+```
+
+The setup script creates a Python virtual environment,
+installs dependencies, checks dependency compatibility,
+and generates a local 32-byte encryption key if needed.
+
+An existing valid encryption key is preserved.
+
+No administrator privileges or external encryption
+services are required.
+
+### Automated Tests
+
+```bash
+bash scripts/run_tests.sh
+```
+
+The tests verify:
+
+- Successful encryption and decryption.
+- Rejection of tampered encrypted messages.
+- Correct performance metrics calculations.
+- Correct CSV output.
+
+### Quick Experiment Reproduction
+
+```bash
+bash scripts/run_experiments.sh --quick
+```
+
+Quick mode executes all seven experimental scenarios
+using 10 messages per scenario and a 0.1-second
+message interval.
+
+The experiment runner automatically starts the server,
+subscriber, and publisher, collects results, stops
+background processes, and generates analysis graphs.
+
+Ensure that TCP port 5001 and UDP port 5002 are
+available before starting the experiments.
+
+### Reproduction Output
+
+New experimental results are stored under:
+
+```text
+backups/reproductions/
+```
+
+Each reproduction run has its own timestamped directory
+containing:
+
+- results/ - Raw CSV files and experiment summary.
+- logs/ - Server, publisher, and subscriber logs.
+- figures/ - Generated performance graphs.
+
+The original submitted experimental results are preserved.
+
+### Sample Configuration
+
+The file `config/sample_config.json` documents the
+network settings, experimental parameters, and encryption
+configuration used by the project.
+
+It is a reference configuration, not a configuration
+file automatically loaded by the networking programs.
+
+### Reproducibility Verification
+
+A fresh clone of the GitHub repository was tested
+successfully on December 6, 2026.
+
+The setup script installed the required dependencies
+and generated a new encryption key. All security and
+metrics tests passed, and all seven quick experiments
+completed successfully.
+
+The original 700-message experiments remain the primary
+results used in the project report.
+
+Because packet loss is simulated randomly, reproduced
+delivery ratios, retransmission counts, and latency
+measurements may differ from the original results.
+
+### Security and Privacy
+
+The UDP implementation uses AES-256-GCM authenticated
+encryption. The TCP implementation serves as an
+unencrypted baseline.
+
+The encryption key is generated locally and is not
+included in the GitHub repository.
+
+Virtual environments, private keys, temporary files,
+and reproduction backups are excluded from version control.
+
+This project is an educational localhost prototype,
+not a production-ready secure messaging service.
+
