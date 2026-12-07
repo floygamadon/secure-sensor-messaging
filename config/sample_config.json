@@ -1,0 +1,18 @@
+{
+    "host": "127.0.0.1",
+    "tcp_port": 5001,
+    "udp_port": 5002,
+    "topic": "temperature",
+    "sensor_id": "sensor_1",
+    "message_count": 100,
+    "message_interval_seconds": 0.5,
+    "udp_loss_rates": [0.0, 0.1, 0.3],
+    "udp_timeout_seconds": 1.0,
+    "udp_max_retries": 5,
+    "encryption": {
+        "algorithm": "AES-256-GCM",
+        "key_file": "secret.key",
+        "key_size_bytes": 32,
+        "nonce_size_bytes": 12
+    }
+}
